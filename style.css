@@ -1,0 +1,111 @@
+body {
+    display: flex;
+    flex-direction: column; /*fixes the jumbling and stacks everything vertically*/
+    align-items: center; 
+    justify-content: flex-start;
+    padding-top: 80px;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+}
+
+/* TITLE */
+h1 {
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* FORM LAYOUT */
+form {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* INPUT FIELD */
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #1e293b;
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* BUTTON */
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* MOOD BOARD CONTAINER */
+#moodBoard { 
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 500px;
+}
+
+/* this styles each mood item */
+#moodBoard div {
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: #9ac9da;
+    color: #0f172a;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+/* POP IN ANIMATION */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(20px);
+    }
+    60% {
+        transform: scale(1.1) translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+/* APPLY ANIMATION TO MOOD ITEMS */
+#moodBoard div {
+    animation: popIn 0.35s ease;
+}
+
+/* HOVER EFFECT */
+#moodBoard div:hover {
+    background-color: #7bb7cc;
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* HINT TEXT */
+#hint {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-top: 10px;
+    text-align: center;
+}
