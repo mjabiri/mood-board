@@ -75,9 +75,10 @@ form.addEventListener("submit", function (e) {
 
 document.addEventListener("keydown", (e) => { //identifies the event
     if (e.code === "Space") {
+        if (e.target === input && input.value.trim() !== "") return; //lets you type moods with spaces
         e.preventDefault(); //prevents scrolling - learned the hardway
 
-        const Surprises = ["Happy", "Angry", "Peaceful", "Shy", "Sad", "bored", "Anxious", "Calm", "Scared", "Energentic"];
+        const Surprises = ["Happy", "Angry", "Peaceful", "Shy", "Sad", "bored", "Anxious", "Calm", "Scared", "Energetic"];
         const randomMood = Surprises[Math.floor(Math.random() * Surprises.length)];
 
         const moodItem = document.createElement("div");
